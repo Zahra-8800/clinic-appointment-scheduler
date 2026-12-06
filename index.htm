@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health center</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <p>Welcome to a professional Health Care</p>
+        <div class="one">
+            <p><i class="fa-solid fa-phone logo"></i>010-060-0160</p>
+            <p><i class="fa-regular fa-calendar-plus logo"></i> 6:00 AM - 10:00 PM (Mon-Fri)</p>
+            <p><i class="fa-regular fa-envelope logo"></i><a href="" class="href">info@company.com</a></p>
+        </div>
+    </header>
+    <nav>
+        <p>Health Center</p>
+        <menu>
+            <ul>
+                <li>Home</li>
+                <li>About Us</li>
+                <li>Doctors</li>
+                <li>News</li>
+                <li>Contact</li>
+                <li><a href="scheduler.html" class="href">Scheduler</a></li>
+                <li> <button class="btn">Make an appointment</button></li>
+                <li></li>
+            </ul>
+        </menu>
+        <i class="fa-solid fa-bars" id="bar"></i>
+    </nav>
+    <div class="healthy">
+        <h4>LET'S MAKE YOUR LIFE HAPPIER</h4>
+        <h1>Healthy Living</h1>
+        <button class="btn1">Meet our Doctors</button>
+    </div>
+    <main>
+        <div class="mn1">
+            <div class="yazi">
+                <h2>Welcome to Your <i class="fa-solid fa-square-h"></i>ealth Center</h2>
+                <p>Aenean luctus lobortis tellus, vel ornare enim molestie condimentum. Curabitur lacinia nisi vitae
+                    velit volutpat venenatis</p>
+                <p>Sed a dignissim lacus. Quisque fermentum est non orci commodo, a luctus urna mattis. Ut placerat,
+                    diam a tempus vehicula.</p>
+                <img src="img/img1.jpg" alt="">
+                <h4>Dr. Neil Jackson</h4>
+                <p>General Principal</p>
+            </div>
+        </div>
+    </main>
+    <div id="dr">
+        <div class="drs">
+            <img src="img/img2.jpg" alt="">
+            <h3 class="txtl">Nate Baston</h3>
+            <p class="txtl">General Principal</p>
+            <p id="bos"></p>
+            <p class="txtl"><i class="fa-solid fa-phone logo"></i>010-020-0120</p>
+            <p class="txtl"><i class="fa-regular fa-calendar-plus logo"></i><a href="#"
+                    class="href">general@company.com</a></p>
+        </div>
+        <div class="drs">
+            <img src="img/img3.jpg" alt="">
+            <h3 class="txtl">Jason Stewart</h3>
+            <p class="txtl">Pregnancy</p>
+            <p id="bos"></p>
+            <p class="txtl"><i class="fa-solid fa-phone logo"></i>010-070-0170</p>
+            <p class="txtl"><i class="fa-regular fa-calendar-plus logo"></i><a href="#"
+                    class="href">pregnancy@company.com</a></p>
+        </div>
+        <div class="drs">
+            <img src="img/img4.jpg" alt="">
+            <h3 class="txtl">Miasha Nakahara</h3>
+            <p class="txtl">Cardiology</p>
+            <p id="bos"></p>
+            <p class="txtl"><i class="fa-solid fa-phone logo"></i>010-040-0140</p>
+            <p class="txtl"><i class="fa-regular fa-calendar-plus logo"></i><a href="#"
+                    class="href">cardio@company.com</a></p>
+        </div>
+    </div>
+    <div class="latest">
+        <div class="drs fon">
+            <img src="img/img5.jpg" alt="">
+            <p>March 08,2018</p>
+            <h3> <a href="" class="href">About Amazing Technology</a></h3>
+            <p>Maecenas risus neque, placerat volutpat tempor ut, vehicula et felis.</p>
+            <div class="fon2">
+                <img src="img/img1.jpg">
+            </div>
+            <p>Jeremie Carlson</p>
+            <p>CEO/Founder</p>
+        </div>
+        <div class="drs fon">
+            <img src="img/news-image2.jpg" alt="">
+            <p>February 20,2018</p>
+            <h3> <a href="" class="href">Introducing a new healing process</a></h3>
+            <p>Fusce vel sem finibus, rhoncus massa non, aliquam velit. Nam et est ligula</p>
+            <div class="fon2">
+                <img src="img/img1.jpg">
+            </div>
+            <p>Jason Stewart</p>
+            <p>General Director</p>
+        </div>
+        <div class="drs fon">
+            <img src="img/news-image3.jpg" alt="">
+            <p>January 27, 2018</p>
+            <h3> <a href="" class="href"> Review Annual Medical Research </a> </h3>
+            <p>Vivamus non nulla semper diam cursus maximus. Pellentesque dignissim</p>
+            <div class="fon2">
+                <img src="img/img1.jpg">
+            </div>
+            <p>Andrio Abero</p>
+            <p>Online Advertising</p>
+        </div>
+    </div>
+    <div class="son">
+        <div class="app">
+            <img src="img/appointment-image.jpg" alt="">
+        </div>
+       <h2>Appointment Form</h2>
+
+<form id="appointmentForm">
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="date" id="date">
+    <select id="department">
+        <option value="">Select Department</option>
+        <option value="General health">General health</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Dental">Dental</option>
+    </select>
+    <select id="time"><option value="">Select date and department first</option></select>
+    <input type="number" id="phone" placeholder="Phone">
+    <textarea id="message" rows="4" placeholder="Message"></textarea>
+    <button type="submit" class="btn1">Submit Appointment</button>
+</form>
+
+<div id="appointments"></div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Modal -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Notification</h2>
+    <p id="modalMsg">Message goes here</p>
+  </div>
+</div>
+
+    </div>
+    <footer>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3038.5989995666955!2d49.83022007611944!3d40.3955792569261!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40307d7c6b857157%3A0x282797c0d60a568f!2sAzerbaijan%20Medical%20University!5e0!3m2!1sen!2saz!4v1765333998282!5m2!1sen!2saz"
+            width="100%" height="600" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </footer>
+    <div class="ft2">
+        <div>
+            <h3>Contact Info</h3>
+            <p>Fusce at libero iaculis, venenatis augue quis, pharetra lorem. Curabitur ut dolor eu elit consequat
+                ultricies.</p>
+            <p><i class="fa-solid fa-phone "></i>010-070-0170</p>
+            <p><i class="fa-regular fa-envelope "></i> info@company.com</p>
+        </div>
+        <div>
+            <h3>Latest News</h3>
+            <p><img src="img/news-image.jpg" alt="">Amazing Technolgy</p>
+            <p><img src="img/news-image.jpg" alt="">New Healing Process</p>
+        </div>
+        <div>
+            <h3>Opening Hours</h3>
+            <p>Monday - Friday 06:00 AM - 10:00 PM</p>
+            <p>Saturday 09:00 AM - 08:00 PM</p>
+            <p>Sunday Closed</p>
+        </div>
+    </div>
+    <div class="end">
+        <hr>
+        <p>Copyright © 2017 Your Company | Design: Tooplate</p>
+        <div id="x">
+            <ul>
+                <li>Laboratory Tests</li>
+                <li>Departments</li>
+                <li>Insuarnce Policy</li>
+                <li>Careers</li>
+            </ul>
+        </div>
+    </div>
+    <script src="clinic-core.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("appointmentForm");
+    const list = document.getElementById("appointments");
+    const toast = document.getElementById("toast");
+    const modal = document.getElementById("myModal");
+    const modalMsg = document.getElementById("modalMsg");
+    const closeModalBtn = document.querySelector(".close");
+    let editId = null;
+
+    renderAppointments();
+
+    // Form submit
+    form.addEventListener("submit", handleSubmit);
+
+    function handleSubmit(e) {
+        e.preventDefault();
+        const appointment = getFormData();
+        if (!validate(appointment)) return;
+
+        let data = getStorage();
+
+        if(buildTree(data, appointment.department, appointment.date, editId).findOverlap(toMin(appointment.time), toMin(appointment.time) + SLOT)){
+            showToast("❌ That time was just taken, choose another");
+            refreshSlots();
+            return;
+        }
+
+        if(editId){
+            data = data.map(item => item.id === editId ? {...appointment, id: editId} : item);
+            editId = null;
+            showToast("✏️ Appointment updated!");
+            showModal("Appointment updated successfully!");
+            document.querySelector(".btn1").innerText = "Submit Appointment";
+        } else {
+            data.push(appointment);
+            showToast("✅ Appointment saved!");
+            showModal("Appointment saved successfully!");
+        }
+
+        localStorage.setItem("appointments", JSON.stringify(data));
+        form.reset();
+        refreshSlots();
+        renderAppointments();
+    }
+
+    function getFormData() {
+        return {
+            id: Date.now(),
+            name: document.getElementById("name").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            date: document.getElementById("date").value,
+            department: document.getElementById("department").value,
+            phone: document.getElementById("phone").value.trim(),
+            time: document.getElementById("time").value,
+            message: document.getElementById("message").value.trim()
+        };
+    }
+
+    function validate(data){
+        if(!data.name || !data.email || !data.date || !data.department || !data.time || !data.phone){
+            showToast("❌ Fill in all fields!");
+            return false;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(!emailRegex.test(data.email)){
+            showToast("❌ Invalid email!");
+            return false;
+        }
+        return true;
+    }
+
+    // fill the time list with free slots (interval tree finds the booked ones)
+    function refreshSlots(keep, ignoreId){
+        const sel = document.getElementById("time");
+        const date = document.getElementById("date").value, dept = document.getElementById("department").value;
+        if(!date || !dept){ sel.innerHTML = '<option value="">Select date and department first</option>'; return; }
+        const free = freeSlots(getStorage(), dept, date, ignoreId);
+        sel.innerHTML = free.length
+            ? '<option value="">Select time (' + free.length + ' free)</option>' + free.map(m => '<option value="' + fmt(m) + '">' + fmt(m) + '</option>').join('')
+            : '<option value="">No free slots, choose another day</option>';
+        if(keep) sel.value = keep;
+    }
+    document.getElementById("date").addEventListener("change", () => refreshSlots());
+    document.getElementById("department").addEventListener("change", () => refreshSlots());
+    document.getElementById("date").min = new Date().toISOString().slice(0,10);
+
+    function getStorage(){
+        return JSON.parse(localStorage.getItem("appointments")) || [];
+    }
+
+    function renderAppointments(){
+        const data = getStorage().sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+        list.innerHTML = "<h3>Saved Appointments</h3>";
+        if(data.length===0){ list.innerHTML += "<p>No appointments yet.</p>"; return; }
+
+        data.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "appointment-card";
+
+            card.innerHTML = `<p><b>Name:</b> ${esc(item.name)}</p>
+                              <p><b>Email:</b> ${esc(item.email)}</p>
+                              <p><b>Date:</b> ${esc(item.date)} ${esc(item.time||"")}</p>
+                              <p><b>Department:</b> ${esc(item.department)} (${esc(DEPARTMENTS[item.department]||"")})</p>
+                              <p><b>Phone:</b> ${esc(item.phone)}</p>`;
+
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.style.marginRight="10px";
+            editBtn.onclick = () => fillFormForEdit(item);
+
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "Delete";
+            delBtn.onclick = () => deleteAppointment(item.id);
+
+            card.appendChild(editBtn);
+            card.appendChild(delBtn);
+
+            list.appendChild(card);
+        });
+    }
+
+    function fillFormForEdit(item){
+        document.getElementById("name").value = item.name;
+        document.getElementById("email").value = item.email;
+        document.getElementById("date").value = item.date;
+        document.getElementById("department").value = item.department;
+        refreshSlots(item.time, item.id);
+        document.getElementById("phone").value = item.phone;
+        document.getElementById("message").value = item.message;
+
+        editId = item.id;
+        document.querySelector(".btn1").innerText = "Update Appointment";
+    }
+
+    function deleteAppointment(id){
+        const data = getStorage().filter(item => item.id!==id);
+        localStorage.setItem("appointments", JSON.stringify(data));
+        renderAppointments();
+        showToast("🗑️ Appointment deleted!");
+        showModal("Appointment deleted successfully!");
+    }
+
+    // Toast function
+    function showToast(message){
+        toast.textContent = message;
+        toast.className = "show";
+        setTimeout(()=>{toast.className = toast.className.replace("show","");},3000);
+    }
+     // Toast function
+    function showToast(message){
+        toast.textContent = message;
+        toast.className = "show";
+        setTimeout(()=>{toast.className = toast.className.replace("show","");},3000);
+    }
+
+    // Modal functions
+    function showModal(message){
+        modalMsg.textContent = message;
+        modal.style.display = "block";
+    }
+    closeModalBtn.onclick = () => { modal.style.display = "none"; }
+    window.onclick = (event) => { if(event.target===modal){ modal.style.display="none"; } }
+});
+    </script>
+    <!-- Toast -->
+    <div id="toast"></div>
+
+
+</body>
+</html>

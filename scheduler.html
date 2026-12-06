@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment & Queue Scheduler | Health Center</title>
+<link rel="stylesheet" href="stylesheet.css">
+<link rel="stylesheet" href="scheduler.css">
+</head>
+<body>
+<div class="sch-top"><h1>Health Center · Scheduler</h1><a href="index.htm">← Back to site</a></div>
+<div class="wrap">
+  <p class="lead">Simulates a polyclinic over a month: appointments are placed with an <b>interval tree</b> (fast free-slot search), urgent walk-ins jump the queue, and an <b>overbooking</b> strategy based on no-show statistics is compared with plain booking. Both strategies run on identical patient demand, so the comparison is fair.</p>
+
+  <h2>1. Parameters</h2>
+  <div class="panel">
+    <div class="grid">
+      <label>Doctors <b id="vDoctors"></b><input type="range" id="doctors" min="1" max="6" value="3"></label>
+      <label>Working days (1 month) <b id="vDays"></b><input type="range" id="days" min="5" max="30" value="22"></label>
+      <label>Demand (% of capacity) <b id="vLoad"></b><input type="range" id="load" min="50" max="130" value="95"></label>
+      <label>No-show rate % <b id="vNoshow"></b><input type="range" id="noshow" min="0" max="40" step="0.1" value="20"></label>
+      <label>Urgent walk-ins / doctor / day <b id="vUrgent"></b><input type="range" id="urgent" min="0" max="6" step="0.5" value="2"></label>
+      <label>Overbooking aggressiveness <b id="vFactor"></b><input type="range" id="factor" min="0" max="1.5" step="0.1" value="0.8"></label>
+      <label>Random seed<input type="number" id="seed" value="42"></label>
+    </div>
+    <div class="row">
+      <button id="run">▶ Run simulation</button>
+      <button id="rnd">🎲 New random seed</button>
+      <label class="filebtn">Load no-show CSV (Kaggle)<input type="file" id="csv" accept=".csv"></label>
+      <span id="note">Clinic hours 09:00–17:00 · 15-minute slots.</span>
+    </div>
+  </div>
+
+  <div id="results" hidden>
+    <h2>2. Average waiting time (1 month)</h2>
+    <div class="cmp" id="cards"></div>
+
+    <h2>3. Daily average wait</h2>
+    <div class="chartbox"><svg id="chart" viewBox="0 0 800 260" width="100%"></svg></div>
+    <div class="legend"><span><i style="background:#3b82c4"></i>Without overbooking</span><span><i style="background:#a5c421"></i>With overbooking</span></div>
+
+    <h2>4. Day view</h2>
+    <div class="tools">
+      <select id="strategy"><option value="0">Without overbooking</option><option value="1" selected>With overbooking</option></select>
+      <label>Day <input type="number" id="dayPick" min="1" value="1"></label>
+    </div>
+    <div id="timeline"></div>
+    <div class="legend"><span><i style="background:#a5c421"></i>Scheduled</span><span><i style="background:#f0a030"></i>Overbooked</span><span><i style="background:#d9534f"></i>Urgent walk-in</span><span><i style="background:#ccc"></i>No-show</span></div>
+    <p class="hint" style="margin-top:10px">Blocks are drawn at the time the patient was actually seen, so a block shifted right of its slot means that patient waited.</p>
+  </div>
+
+  <h2>5. Live bookings (from the website form)</h2>
+  <p class="lead">Bookings made on the main page use the <b>same interval tree</b>: a patient can only choose a free slot, and double-booking is rejected. Pick a date to see each doctor's load and next free slot. (Open both pages from the same folder or server so they share saved data.)</p>
+  <div class="tools"><label>Date <input type="date" id="liveDate"></label></div>
+  <div class="chartbox"><table><thead><tr><th>Department</th><th>Doctor</th><th>Booked</th><th>Free slots</th><th>Next free</th></tr></thead><tbody id="liveTable"></tbody></table></div>
+  <div class="chartbox" style="margin-top:12px"><table><thead><tr><th>Time</th><th>Department</th><th>Patient</th></tr></thead><tbody id="liveList"></tbody></table></div>
+
+  <h2>6. Competitor analysis</h2>
+  <p class="lead">Compared using public product pages and news. Items marked "not found" were not documented in the sources I checked, which does not prove the feature is absent.</p>
+  <div class="chartbox scroll"><table class="comp"><thead><tr><th></th><th>Doctolib</th><th>Zocdoc</th><th>Local e-queue (TƏBİB)</th><th>This project</th></tr></thead><tbody>
+    <tr><td>Market</td><td>France, Germany, Italy</td><td>USA</td><td>Azerbaijan (public clinics)</td><td>Prototype</td></tr>
+    <tr><td>Online booking</td><td>Yes, 24/7 for patients</td><td>Yes, 24/7, about 60 seconds to book</td><td>Rolling out gradually; e.g. Central Oilworkers Hospital offers 11 specialties online; e-TƏBİB app</td><td>Yes (form with free-slot picker)</td></tr>
+    <tr><td>Live availability</td><td>Yes, real-time scheduling and shared calendar</td><td>Yes, pulled from the provider's calendar</td><td>Not found</td><td>Yes (interval tree)</td></tr>
+    <tr><td>Reminders / no-show reduction</td><td>SMS reminders; reports no-show tracking</td><td>Email/text reminders and confirmation requests</td><td>Not found</td><td>No reminders yet; overbooking handles no-shows statistically</td></tr>
+    <tr><td>Overbooking / waiting-time simulation</td><td>Not found</td><td>Not found</td><td>Not found</td><td>Yes (month simulation, strategy comparison)</td></tr>
+    <tr><td>Cost</td><td>Paid subscription for practices (listed from about €139/month on GetApp)</td><td>Free for patients; practice tools free, marketplace pricing for new patients</td><td>Public service</td><td>Free</td></tr>
+  </tbody></table></div>
+  <p class="hint" style="margin-top:10px"><b>Takeaway:</b> commercial platforms focus on booking, reminders and patient acquisition. The local electronic queue is still being introduced, mainly to cut long queues. This project adds what they do not publicly show: a simulator that measures waiting time and tests overbooking before it is used in practice.</p>
+  <p class="hint">Sources: getapp.com and capterra (Doctolib), zocdoc.com (about, pricing, no-shows), az.trend.az and tech.az (TƏBİB online queue). Data as of November 2026; verify before citing.</p>
+</div>
+<script src="clinic-core.js"></script>
+<script src="scheduler.js"></script>
+</body>
+</html>
